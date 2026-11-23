@@ -1,0 +1,8 @@
+pyecore
+langgraph
+pydantic>=2
+instructor
+
+[dev]
+pytest
+ruff

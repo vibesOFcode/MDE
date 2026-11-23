@@ -1,0 +1,11 @@
+pyproject.toml
+src/metaforge/__init__.py
+src/metaforge/state.py
+src/metaforge.egg-info/PKG-INFO
+src/metaforge.egg-info/SOURCES.txt
+src/metaforge.egg-info/dependency_links.txt
+src/metaforge.egg-info/requires.txt
+src/metaforge.egg-info/top_level.txt
+src/metaforge/validation/__init__.py
+src/metaforge/validation/structural.py
+tests/test_structural.py
