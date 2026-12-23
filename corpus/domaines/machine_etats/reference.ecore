@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ecore:EPackage xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="machine_etats" nsURI="http://metaforge/machine_etats" nsPrefix="machine_etats" xmi:version="2.0">
+  <eClassifiers xsi:type="ecore:EClass" name="MachineEtats">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sommets" eType="#//Sommet" lowerBound="1" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="transitions" eType="#//Transition" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="evenements" eType="#//Evenement" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sommet" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EtatInitial" eSuperTypes="#//Sommet"/>
+  <eClassifiers xsi:type="ecore:EClass" name="EtatFinal" eSuperTypes="#//Sommet"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Etat" eSuperTypes="#//Sommet">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="actionEntree" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="actionSortie" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EtatComposite" eSuperTypes="#//Etat">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sousSommets" eType="#//Sommet" lowerBound="1" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sousTransitions" eType="#//Transition" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Transition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="garde" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="action" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="source" eType="#//Sommet" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="cible" eType="#//Sommet" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="declencheur" eType="#//Evenement"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Evenement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+  </eClassifiers>
+</ecore:EPackage>

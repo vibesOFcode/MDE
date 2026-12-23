@@ -1,0 +1,4 @@
+{
+  "classes": {"Membre": "Adherent", "Abonne": "Adherent", "Pret": "Emprunt", "Ecrivain": "Auteur"},
+  "attributs": {"mail": "email", "adresseEmail": "email", "nbPages": "nombrePages", "annee": "anneePublication"}
+}
